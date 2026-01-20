@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    /* set a sensible default border color instead of @apply which
+       can fail for global selectors in some PostCSS/Tailwind setups */
+    border-color: #e5e7eb; /* equivalent to gray.200 */
+  }
+  
+  body {
+    color: #111827; /* equivalent to gray.900 */
+    background-color: #f9fafb; /* equivalent to gray.50 */
+  }
+}
+
+@layer utilities {
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f3f4f6; /* equivalent to gray.100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9ca3af; /* equivalent to gray.400 */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280; /* equivalent to gray.500 */
+}
